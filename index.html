@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MenuMágico - Restaurante Delícia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .food-category.active {
+            background-color: #e907cb;
+            color: white;
+        }
+        
+        .cart-item-enter {
+            opacity: 0;
+            transform: translateX(100%);
+        }
+        .cart-item-enter-active {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 300ms ease-in;
+        }
+        .cart-item-exit {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .cart-item-exit-active {
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 300ms ease-out;
+        }
+        .header img {
+            width: 80px; /* Ajuste o tamanho da imagem */
+            height: auto;
+        }
+
+        .painel {
+            margin: 0; /* Remove margens padrão */
+            padding: 0; /* Remove espaçamentos padrão */
+            height: 100vh;
+            background-image: url("imagens/churros.png");
+            height: auto;
+            background-size: cover;
+        }
+
+        
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Header -->
+    <header class="bg-amber-800 text-orange-500 shadow-lg sticky top-0 z-50">
+        <div class="header mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="imagens\bigchurroslogo.png" alt="Logo da Loja">
+                <h1 class="text-2xl font-bold text-white">Restaurante Delícia</h1>
+            </div>
+            <div class="flex items-center space-x-6">
+                <button id="cart-button" class="relative flex items-center">
+                    <i data-feather="shopping-cart" class="w-6 h-6"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-orange-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </button>
+                <button class="bg-orange-600 text-white px-4 py-2 rounded-full font-medium hover:bg-orange-800 transition">
+                    Fazer Pedido
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="painel bg-pink-800 from-indigo-500 to-purple-600 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            
+            <h2 class="text-4xl font-bold mb-4">Sabores que encantam</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Descubra nossa seleção premium de pratos preparados com ingredientes frescos e muito amor</p>
+            <div class="flex justify-center space-x-4">
+                <button class="bg-white text-black px-6 py-3 rounded-full font-medium hover:bg-indigo-50 transition">
+                    Ver Cardápio
+                </button>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Categories -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Nosso Cardápio</h2>
+            
+            <div class="flex overflow-x-auto pb-4 mb-8 space-x-2">
+                <button class="food-category active px-6 py-2 rounded-full border border-indigo-500 text-indigo-500 font-medium whitespace-nowrap">
+                    Todos
+                </button>
+                <button class="food-category px-6 py-2 rounded-full border border-gray-300 text-gray-600 font-medium whitespace-nowrap hover:border-indigo-300 hover:text-indigo-500">
+                    Entradas
+                </button>
+                <button class="food-category px-6 py-2 rounded-full border border-gray-300 text-gray-600 font-medium whitespace-nowrap hover:border-indigo-300 hover:text-indigo-500">
+                    Pratos Principais
+                </button>
+                <button class="food-category px-6 py-2 rounded-full border border-gray-300 text-gray-600 font-medium whitespace-nowrap hover:border-indigo-300 hover:text-indigo-500">
+                    Sobremesas
+                </button>
+                <button class="food-category px-6 py-2 rounded-full border border-gray-300 text-gray-600 font-medium whitespace-nowrap hover:border-indigo-300 hover:text-indigo-500">
+                    Bebidas
+                </button>
+                <button class="food-category px-6 py-2 rounded-full border border-gray-300 text-gray-600 font-medium whitespace-nowrap hover:border-indigo-300 hover:text-indigo-500">
+                    Vegetariano
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Item 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="http://static.photos/food/640x360/1" alt="Prato 1" class="w-full h-full object-cover">
+                        <span class="absolute top-4 right-4 bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-medium">R$ 42,90</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Filé Mignon Especial</h3>
+                        <p class="text-gray-600 mb-4">Filé mignon grelhado, acompanha batatas rústicas assadas e legumes da estação</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-1">
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                            </div>
+                            <button class="add-to-cart bg-orange-600 text-white px-4 py-2 rounded-full hover:bg-indigo-600 transition">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="http://static.photos/food/640x360/2" alt="Prato 2" class="w-full h-full object-cover">
+                        <span class="absolute top-4 right-4 bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-medium">R$ 35,90</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Risoto de Cogumelos</h3>
+                        <p class="text-gray-600 mb-4">Risoto cremoso com cogumelos frescos, finalizado com parmesão e trufa</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-1">
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-gray-300"></i>
+                            </div>
+                            <button class="add-to-cart bg-orange-600 text-white px-4 py-2 rounded-full hover:bg-indigo-600 transition">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="http://static.photos/food/640x360/3" alt="Prato 3" class="w-full h-full object-cover">
+                        <span class="absolute top-4 right-4 bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-medium">R$ 28,90</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Salada Mediterrânea</h3>
+                        <p class="text-gray-600 mb-4">Mix de folhas, tomate seco, queijo feta, azeitonas e molho de iogurte</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-1">
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400"></i>
+                            </div>
+                            <button class="add-to-cart bg-orange-600 text-white px-4 py-2 rounded-full hover:bg-indigo-600 transition">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 4 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="http://static.photos/food/640x360/4" alt="Prato 4" class="w-full h-full object-cover">
+                        <span class="absolute top-4 right-4 bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-medium">R$ 32,90</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Peixe ao Molho de Maracujá</h3>
+                        <p class="text-gray-600 mb-4">Filé de peixe grelhado com molho agridoce de maracujá, acompanha arroz e legumes</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-1">
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400"></i>
+                            </div>
+                            <button class="add-to-cart bg-orange-600 text-white px-4 py-2 rounded-full hover:bg-indigo-600 transition">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 5 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="http://static.photos/food/640x360/5" alt="Prato 5" class="w-full h-full object-cover">
+                        <span class="absolute top-4 right-4 bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-medium">R$ 18,90</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Brownie com Sorvete</h3>
+                        <p class="text-gray-600 mb-4">Brownie de chocolate quente com sorvete de baunilha e calda de caramelo</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-1">
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                            </div>
+                            <button class="add-to-cart bg-orange-600 text-white px-4 py-2 rounded-full hover:bg-indigo-600 transition">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 6 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="http://static.photos/food/640x360/6" alt="Prato 6" class="w-full h-full object-cover">
+                        <span class="absolute top-4 right-4 bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-medium">R$ 12,90</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Suco Detox</h3>
+                        <p class="text-gray-600 mb-4">Suco verde de couve, abacaxi, gengibre e hortelã</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-1">
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-yellow-400"></i>
+                                <i data-feather="star" class="w-4 h-4 text-gray-300"></i>
+                            </div>
+                            <button class="add-to-cart bg-orange-600 text-white px-4 py-2 rounded-full hover:bg-indigo-600 transition">
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-xl transform translate-x-full transition-transform duration-300 ease-in-out z-50">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Seu Pedido</h2>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                    <i data-feather="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="flex-grow overflow-y-auto mb-4 space-y-4">
+                <!-- Cart items will be added here dynamically -->
+                <div class="text-center py-8 text-gray-500">
+                    <i data-feather="shopping-cart" class="w-12 h-12 mx-auto mb-4"></i>
+                    <p>Seu carrinho está vazio</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-200 pt-4">
+                <div class="flex justify-between mb-2">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">R$ 0,00</span>
+                </div>
+                <div class="flex justify-between mb-4">
+                    <span>Taxa de entrega</span>
+                    <span id="delivery-fee">A calcular</span>
+                </div>
+                <div class="flex justify-between font-bold text-lg mb-6">
+                    <span>Total</span>
+                    <span id="cart-total">R$ 0,00</span>
+                </div>
+                
+                <button id="checkout-button" class="w-full bg-indigo-600 text-white py-3 rounded-lg font-medium hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    Finalizar Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="cart-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 z-40"></div>
+
+    <!-- Checkout Form -->
+    <section id="checkout-section" class="py-16 bg-gray-100 hidden">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-8">
+                        <h2 class="text-2xl font-bold mb-6">Informações de Entrega</h2>
+                        
+                        <form id="delivery-form" class="space-y-4">
+                            <div>
+                                <label for="full-name" class="block text-sm font-medium text-gray-700 mb-1">Nome Completo</label>
+                                <input type="text" id="full-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" required>
+                            </div>
+                            
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Telefone</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" required>
+                            </div>
+                            
+                            <div>
+                                <label for="street" class="block text-sm font-medium text-gray-700 mb-1">Rua</label>
+                                <input type="text" id="street" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" required>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label for="number" class="block text-sm font-medium text-gray-700 mb-1">Número</label>
+                                    <input type="text" id="number" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" required>
+                                </div>
+                                <div>
+                                    <label for="complement" class="block text-sm font-medium text-gray-700 mb-1">Ponto referência</label>
+                                    <input type="text" id="complement" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                                </div>
+                            </div>
+                            
+                            
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                
+                                <div>
+                                    <label for="neighborhood" class="block text-sm font-medium text-gray-700 mb-1">Bairro</label>
+                                    <select id="neighborhood" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" required>
+                                        <option value="">Selecione</option>
+                                        <option value="Centro">Centro</option>
+                                        <option value="Ampliação">Ampliação</option>
+                                        <option value="Nancilândia">Nancilândia</option>
+                                        <option value="Rio Vázia">Rio Vázia</option>
+                                        <option value="Outeiro das Pedras">Outeiro das Pedras</option>
+                                        <option value="Areal">Areal</option>
+                                        <option value="Nova Cidade">Nova Cidade</option>
+                                        <!-- Add all Brazilian states -->
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            
+                            <div class="pt-4">
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="save-address" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                    <span class="ml-2 text-sm text-gray-700">Salvar endereço para pedidos futuros</span>
+                                </label>
+                            </div>
+                            <div class="pt-4">
+                                <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg font-medium hover:bg-indigo-700 transition">
+                                    Enviar Pedido via WhatsApp
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="md:w-1/2 p-8 bg-gray-50">
+                        <h2 class="text-2xl font-bold mb-6">Resumo do Pedido</h2>
+                        
+                        <div id="checkout-items" class="mb-6 space-y-4">
+                            <!-- Order items will be shown here -->
+                        </div>
+                        
+                        <div class="border-t border-gray-200 pt-4 space-y-2">
+                            <div class="flex justify-between">
+                                <span>Subtotal</span>
+                                <span id="checkout-subtotal">R$ 0,00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Taxa de entrega</span>
+                                <span id="checkout-delivery">R$ 0,00</span>
+                            </div>
+                            <div class="flex justify-between font-bold text-lg pt-2">
+                                <span>Total</span>
+                                <span id="checkout-total">R$ 0,00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i data-feather="alert-triangle" class="h-5 w-5 text-yellow-400"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm text-yellow-700">
+                                        O pagamento será realizado no momento da entrega. Aceitamos dinheiro, cartão de crédito/débito e PIX.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-pink-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Restaurante Delícia</h3>
+                    <p class="text-gray-300">Culinária de alta qualidade com ingredientes frescos e selecionados.</p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i data-feather="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i data-feather="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i data-feather="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Horário de Funcionamento</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex justify-between">
+                            <span>Segunda - Sexta</span>
+                            <span>11:00 - 22:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sábado</span>
+                            <span>11:00 - 23:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Domingo</span>
+                            <span>12:00 - 21:00</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contato</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <i data-feather="map-pin" class="w-5 h-5 mr-2 mt-0.5"></i>
+                            <span>Rua das Delícias, 123 - Centro, São Paulo - SP</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="phone" class="w-5 h-5 mr-2"></i>
+                            <span>(11) 98765-4321</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="mail" class="w-5 h-5 mr-2"></i>
+                            <span>contato@restaurantedelicia.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-12 text-center text-gray-950">
+                <p>&copy; 2023 Restaurante Delícia. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Cart functionality
+        let cart = [];
+        const cartButton = document.getElementById('cart-button');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const closeCart = document.getElementById('close-cart');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartCount = document.getElementById('cart-count');
+        const cartSubtotal = document.getElementById('cart-subtotal');
+        const cartTotal = document.getElementById('cart-total');
+        const checkoutButton = document.getElementById('checkout-button');
+        const checkoutSection = document.getElementById('checkout-section');
+        const checkoutItems = document.getElementById('checkout-items');
+        const checkoutSubtotal = document.getElementById('checkout-subtotal');
+        const checkoutDelivery = document.getElementById('checkout-delivery');
+        const checkoutTotal = document.getElementById('checkout-total');
+        const deliveryForm = document.getElementById('delivery-form');
+        
+        // Sample menu items data
+        const menuItems = [
+            {
+                id: 1,
+                name: 'Filé Mignon Especial',
+                description: 'Filé mignon grelhado, acompanha batatas rústicas assadas e legumes da estação',
+                price: 42.90,
+                image: 'http://static.photos/food/640x360/1',
+                category: 'Pratos Principais'
+            },
+            {
+                id: 2,
+                name: 'Risoto de Cogumelos',
+                description: 'Risoto cremoso com cogumelos frescos, finalizado com parmesão e trufa',
+                price: 35.90,
+                image: 'http://static.photos/food/640x360/2',
+                category: 'Pratos Principais'
+            },
+            {
+                id: 3,
+                name: 'Salada Mediterrânea',
+                description: 'Mix de folhas, tomate seco, queijo feta, azeitonas e molho de iogurte',
+                price: 28.90,
+                image: 'http://static.photos/food/640x360/3',
+                category: 'Entradas'
+            },
+            {
+                id: 4,
+                name: 'Peixe ao Molho de Maracujá',
+                description: 'Filé de peixe grelhado com molho agridoce de maracujá, acompanha arroz e legumes',
+                price: 32.90,
+                image: 'http://static.photos/food/640x360/4',
+                category: 'Pratos Principais'
+            },
+            {
+                id: 5,
+                name: 'Brownie com Sorvete',
+                description: 'Brownie de chocolate quente com sorvete de baunilha e calda de caramelo',
+                price: 18.90,
+                image: 'http://static.photos/food/640x360/5',
+                category: 'Sobremesas'
+            },
+            {
+                id: 6,
+                name: 'Suco Detox',
+                description: 'Suco verde de couve, abacaxi, gengibre e hortelã',
+                price: 12.90,
+                image: 'http://static.photos/food/640x360/6',
+                category: 'Bebidas'
+            }
+        ];
+        
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const itemId = parseInt(this.closest('.bg-white').getAttribute('data-id'));
+                const item = menuItems.find(item => item.id === itemId);
+                
+                // Check if item already in cart
+                const existingItem = cart.find(cartItem => cartItem.id === item.id);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        ...item,
+                        quantity: 1
+                    });
+                }
+                
+                updateCart();
+                openCart();
+            });
+        });
+        
+        // Open cart
+        function openCart() {
+            cartSidebar.classList.remove('translate-x-full');
+            cartOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close cart
+        function closeCartFunc() {
+            cartSidebar.classList.add('translate-x-full');
+            cartOverlay.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        cartButton.addEventListener('click', openCart);
+        closeCart.addEventListener('click', closeCartFunc);
+        cartOverlay.addEventListener('click', closeCartFunc);
+        
+        // Update cart UI
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <i data-feather="shopping-cart" class="w-12 h-12 mx-auto mb-4"></i>
+                        <p>Seu carrinho está vazio</p>
+                    </div>
+                `;
+                checkoutButton.disabled = true;
+            } else {
+                cartItemsContainer.innerHTML = '';
+                
+                cart.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'flex justify-between items-center p-3 bg-gray-50 rounded-lg';
+                    itemElement.innerHTML = `
+                        <div class="flex items-center">
+                            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                            <div class="ml-3">
+                                <h4 class="font-medium">${item.name}</h4>
+                                <p class="text-sm text-gray-500">R$ ${item.price.toFixed(2)}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <button class="decrease-quantity px-2 py-1 text-gray-500 hover:text-indigo-600" data-id="${item.id}">
+                                <i data-feather="minus" class="w-4 h-4"></i>
+                            </button>
+                            <span class="mx-2">${item.quantity}</span>
+                            <button class="increase-quantity px-2 py-1 text-gray-500 hover:text-indigo-600" data-id="${item.id}">
+                                <i data-feather="plus" class="w-4 h-4"></i>
+                            </button>
+                            <button class="remove-item ml-4 text-red-500 hover:text-red-700" data-id="${item.id}">
+                                <i data-feather="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemElement);
+                });
+                
+                checkoutButton.disabled = false;
+            }
+            
+            // Update cart totals
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const deliveryFee = subtotal > 50 ? 0 : 8.90;
+            const total = subtotal + deliveryFee;
+            
+            cartSubtotal.textContent = `R$ ${subtotal.toFixed(2)}`;
+            cartTotal.textContent = `R$ ${total.toFixed(2)}`;
+            
+            if (subtotal > 50) {
+                document.getElementById('delivery-fee').textContent = 'Grátis';
+            } else {
+                document.getElementById('delivery-fee').textContent = `R$ ${deliveryFee.toFixed(2)}`;
+            }
+            
+            // Update checkout totals
+            if (checkoutItems) {
+                checkoutItems.innerHTML = '';
+                
+                cart.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'flex justify-between';
+                    itemElement.innerHTML = `
+                        <div>
+                            <span class="font-medium">${item.name}</span>
+                            <span class="block text-sm text-gray-500">${item.quantity} x R$ ${item.price.toFixed(2)}</span>
+                        </div>
+                        <span>R$ ${(item.price * item.quantity).toFixed(2)}</span>
+                    `;
+                    checkoutItems.appendChild(itemElement);
+                });
+                
+                checkoutSubtotal.textContent = `R$ ${subtotal.toFixed(2)}`;
+                checkoutDelivery.textContent = subtotal > 50 ? 'Grátis' : `R$ ${deliveryFee.toFixed(2)}`;
+                checkoutTotal.textContent = `R$ ${total.toFixed(2)}`;
+            }
+            
+            // Re-attach event listeners
+            feather.replace();
+            attachCartItemEvents();
+        }
+        
+        // Attach events to cart item buttons
+        function attachCartItemEvents() {
+            document.querySelectorAll('.increase-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    const item = cart.find(item => item.id === itemId);
+                    if (item) {
+                        item.quantity += 1;
+                        updateCart();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.decrease-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    const itemIndex = cart.findIndex(item => item.id === itemId);
+                    
+                    if (itemIndex !== -1) {
+                        if (cart[itemIndex].quantity > 1) {
+                            cart[itemIndex].quantity -= 1;
+                        } else {
+                            cart.splice(itemIndex, 1);
+                        }
+                        updateCart();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    const itemIndex = cart.findIndex(item => item.id === itemId);
+                    
+                    if (itemIndex !== -1) {
+                        cart.splice(itemIndex, 1);
+                        updateCart();
+                    }
+                });
+            });
+        }
+        
+        // Checkout button
+        checkoutButton.addEventListener('click', function() {
+            closeCartFunc();
+            checkoutSection.classList.remove('hidden');
+            window.scrollTo({
+                top: document.getElementById('checkout-section').offsetTop,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Delivery form submission
+        deliveryForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const fullName = document.getElementById('full-name').value;
+            const phone = document.getElementById('phone').value;
+            const street = document.getElementById('street').value;
+            const number = document.getElementById('number').value;
+            const complement = document.getElementById('complement').value;
+            const neighborhood = document.getElementById('neighborhood').value;
+            
+            
+            
+            
+            // Format order message for WhatsApp
+            let orderMessage = `Olá, gostaria de fazer um pedido:\n\n`;
+            
+            cart.forEach(item => {
+                orderMessage += `${item.quantity}x ${item.name} - R$ ${(item.price * item.quantity).toFixed(2)}\n`;
+            });
+            
+            orderMessage += `\nTotal: ${document.getElementById('checkout-total').textContent}\n\n`;
+            orderMessage += `Endereço de entrega:\n`;
+            orderMessage += `${fullName}\n`;
+            orderMessage += `${street}, ${number}`;
+            if (complement) orderMessage += ` (${complement})`;
+            orderMessage += `\n${neighborhood}\n`;
+           
+            orderMessage += `Telefone: ${phone}`;
+            
+            // Encode for WhatsApp URL
+            const encodedMessage = encodeURIComponent(orderMessage);
+            const whatsappUrl = `https://wa.me/5521989516874?text=${encodedMessage}`;
+            
+            // Open WhatsApp
+            window.open(whatsappUrl, '_blank');
+        });
+        
+        // Initialize menu items with data attributes
+        document.querySelectorAll('.bg-white.rounded-xl').forEach((card, index) => {
+            if (menuItems[index]) {
+                card.setAttribute('data-id', menuItems[index].id);
+            }
+        });
+        
+        // Filter menu by category
+        document.querySelectorAll('.food-category').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.food-category').forEach(btn => {
+                    btn.classList.remove('active', 'bg-indigo-500', 'text-white');
+                    btn.classList.add('border-gray-300', 'text-gray-600');
+                });
+                
+                this.classList.add('active', 'bg-indigo-500', 'text-white');
+                this.classList.remove('border-gray-300', 'text-gray-600');
+                
+                const category = this.textContent.trim();
+                if (category === 'Todos') {
+                    document.querySelectorAll('.bg-white.rounded-xl').forEach(item => {
+                        item.style.display = 'block';
+                    });
+                } else {
+                    document.querySelectorAll('.bg-white.rounded-xl').forEach(item => {
+                        const itemId = parseInt(item.getAttribute('data-id'));
+                        const menuItem = menuItems.find(item => item.id === itemId);
+                        
+                        if (menuItem && menuItem.category === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+        
+        
+    </script>
+
+</body>
+</html>
